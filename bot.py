@@ -1,8 +1,12 @@
-from telegram import Update
+import os
+from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, ContextTypes, filters
 
-# 🔑 Yahan apna BOT TOKEN dalo
-BOT_TOKEN = "8581608668:AAG28bpUhN3u9pSse8Fr3nn-ZV5Lh7tETXM"
+# 🔑 Token ko environment variable se lo
+BOT_TOKEN = os.getenv("8581608668:AAG28bpUhN3u9pSse8Fr3nn-ZV5Lh7tETXM")
+
+# Channel link
+CHANNEL_LINK = "https://t.me/+X6qW0lrUzN5hYzA9"
 
 # /start command
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -12,8 +16,12 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def get_name(update: Update, context: ContextTypes.DEFAULT_TYPE):
     name = update.message.text
 
+    keyboard = [[InlineKeyboardButton("✅ Join My Channel", url=CHANNEL_LINK)]]
+    reply_markup = InlineKeyboardMarkup(keyboard)
+
     await update.message.reply_text(
-        f"Hello {name} 😊\n\nJoin my channel 👇\nhttps://t.me/+X6qW0lrUzN5hYzA9"
+        text=f"Hello {name} 😊\n\nClick the button below to join our channel",
+        reply_markup=reply_markup
     )
 
 # Main function
