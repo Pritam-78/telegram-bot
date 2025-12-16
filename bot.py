@@ -3,7 +3,7 @@ from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, ContextTypes, filters
 
 # 🔑 Token ko environment variable se lo
-BOT_TOKEN = os.getenv("8581608668:AAG28bpUhN3u9pSse8Fr3nn-ZV5Lh7tETXM")
+BOT_TOKEN = os.getenv("8342757287:AAEKKcSzzhuhBZnbSqonvhNCtUscRIP5-j8")
 
 # Channel link
 CHANNEL_LINK = "https://t.me/+X6qW0lrUzN5hYzA9"
